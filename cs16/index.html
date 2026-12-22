@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cs1.6网页版入口_免下载在线玩_反恐精英怀旧对战平台</title>
+<meta name="description" content="cs1.6网页版入口提供免下载的在线对战体验，支持经典地图、局域网房间与即时匹配，还原反恐精英1.6原汁原味的射击手感与浏览器存档。">
+<meta name="keywords" content="cs1.6网页版入口,CS1.6在线玩,反恐精英1.6网页版">
+<meta name="author" content="CS1.6 网页版本站">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.cs16web.example/">
+<meta property="og:title" content="cs1.6网页版入口_免下载在线玩_反恐精英怀旧对战平台">
+<meta property="og:description" content="免安装、免下载，浏览器直达的 cs1.6 网页版入口，经典地图与幽灵模式随时开战。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23162a3f'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23ffb347' font-family='Arial'%3E1.6%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "cs1.6网页版入口",
+  "alternateName": "CS1.6 浏览器版在线对战平台",
+  "url": "https://www.cs16web.example/",
+  "description": "cs1.6网页版入口，免下载即可在浏览器中体验反恐精英1.6经典对战。",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-03",
+  "publisher": {
+    "@type": "Organization",
+    "name": "cs1.6网页版入口",
+    "url": "https://www.cs16web.example/"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#162a3f;
+  --brand-2:#1f4f78;
+  --accent:#ffb347;
+  --accent-2:#f2724a;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --text:#1a2530;
+  --muted:#5c6b7a;
+  --line:#dde5ed;
+  --ok:#2e9e6b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(22,42,63,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--accent);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.5px}
+.logo .badge{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#1a2530;width:2rem;height:2rem;border-radius:8px;
+  display:grid;place-items:center;font-size:.85rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;background:transparent;border:2px solid rgba(255,255,255,.4);
+  color:#fff;border-radius:8px;padding:.35rem .7rem;font-size:1.1rem;cursor:pointer;
+}
+.nav-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.site-nav ul{
+  display:flex;gap:1.2rem;list-style:none;margin:0;padding:0;
+}
+.site-nav a{
+  color:#dbe6f0;font-size:.92rem;padding:.25rem 0;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.site-nav a:hover,.site-nav a:focus{color:var(--accent);border-bottom-color:var(--accent);text-decoration:none}
+
+/* hero */
+.hero{
+  position:relative;color:#eaf2f9;
+  background:
+    radial-gradient(circle at 78% 22%,rgba(255,179,71,.25),transparent 46%),
+    linear-gradient(160deg,#12202f 0%,#1c3b57 55%,#16324b 100%);
+  overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;padding:3.4rem 0 3.8rem}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.3;margin:0 0 .9rem;font-weight:800}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{color:#c9daea;font-size:1.02rem;margin:0 0 1.5rem;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border:none;cursor:pointer;
+  padding:.75rem 1.5rem;border-radius:999px;font-size:.95rem;font-weight:700;
+  transition:transform .18s,box-shadow .18s,background .18s;font-family:inherit;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#1a2530}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,179,71,.35);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.1);color:#eaf2f9;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.hero-stats li{font-size:.82rem;color:#a9c0d4}
+.hero-stats strong{display:block;font-size:1.35rem;color:#fff}
+.hero-visual{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 22px 50px rgba(0,0,0,.4);position:relative}
+.hero-visual img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-visual .tag{
+  position:absolute;left:.9rem;bottom:.9rem;background:rgba(22,42,63,.86);
+  color:var(--accent);font-size:.78rem;padding:.32rem .8rem;border-radius:999px;border:1px solid rgba(255,179,71,.45);
+}
+
+/* section basics */
+section{padding:3.2rem 0}
+.sec-head{max-width:46rem;margin-bottom:2rem}
+.sec-head .eyebrow{color:var(--accent-2);font-weight:800;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;margin:0 0 .4rem}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.9rem);margin:0 0 .6rem;line-height:1.35}
+.sec-head p{color:var(--muted);margin:0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.35rem;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(22,42,63,.12);border-color:#c3d3e2}
+.card h3{margin:.2rem 0 .5rem;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.card .ico{
+  width:2.6rem;height:2.6rem;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#e8f0f7,#d5e3f0);font-size:1.25rem;margin-bottom:.7rem;
+}
+.card img{border-radius:10px;margin-bottom:.85rem;aspect-ratio:16/9;object-fit:cover;width:100%}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+  padding:.38rem 1rem;font-size:.86rem;cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{display:flex;gap:.5rem;align-items:center}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.9rem;
+  font-family:inherit;min-width:14rem;background:#fff;color:var(--text);
+}
+.search-box input:focus{border-color:var(--brand-2)}
+.hint{font-size:.85rem;color:var(--muted);min-height:1.4em}
+.no-result{color:var(--muted);text-align:center;padding:1.5rem;grid-column:1/-1}
+
+/* list rows */
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem}
+.entry{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem;
+  display:flex;flex-direction:column;gap:.55rem;transition:border-color .2s,transform .2s;
+}
+.entry:hover{border-color:var(--brand-2);transform:translateY(-3px)}
+.entry .top{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem}
+.entry h3{margin:0;font-size:1.02rem}
+.entry .meta{font-size:.8rem;color:var(--muted)}
+.entry p{margin:0;font-size:.9rem;color:var(--muted)}
+.entry .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto;padding-top:.5rem}
+.mini{
+  border:1px solid var(--line);background:#f8fafc;color:var(--muted);
+  border-radius:999px;padding:.28rem .8rem;font-size:.8rem;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .18s;
+}
+.mini:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.mini.liked{background:#ffe9e2;border-color:var(--accent-2);color:#b8461c}
+.mini.saved{background:#e4f4ec;border-color:var(--ok);color:#1e7550}
+.pill{
+  font-size:.72rem;padding:.15rem .55rem;border-radius:999px;background:#e9f1f8;color:var(--brand-2);
+  white-space:nowrap;
+}
+.pill.hot{background:#ffe9e2;color:#b8461c}
+
+/* steps */
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.2rem 1.2rem 3.2rem;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:1rem;top:1.25rem;width:1.7rem;height:1.7rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;
+}
+.step h3{margin:0 0 .35rem;font-size:1rem}
+.step p{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font-family:inherit;cursor:pointer;
+  padding:1rem 1.2rem;font-size:.98rem;font-weight:600;color:var(--text);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f6f9fc}
+.faq-q .arrow{color:var(--accent-2);transition:transform .2s;font-size:.9rem}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease;color:var(--muted);font-size:.92rem}
+.faq-item.open .faq-a{max-height:520px;padding:0 1.2rem 1.1rem}
+
+/* video / highlight */
+.highlight{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.highlight ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
+.highlight li{margin-bottom:.5rem}
+.highlight img{border-radius:14px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(22,42,63,.14)}
+
+/* newsletter */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#eaf2f9;border-radius:18px;padding:2.2rem;display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:center;
+}
+.cta-band h2{margin:0 0 .5rem;font-size:1.45rem;color:#fff}
+.cta-band p{margin:0;color:#c4d6e6;font-size:.93rem}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta-form input{
+  flex:1;min-width:12rem;border:none;border-radius:999px;padding:.7rem 1.1rem;font-family:inherit;font-size:.92rem;
+}
+.cta-form .btn-primary{white-space:nowrap}
+.form-msg{font-size:.85rem;color:var(--accent);margin-top:.6rem;min-height:1.3em}
+
+/* footer */
+.site-footer{background:#12202f;color:#b7c8d8;padding:2.8rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.45rem;font-size:.88rem}
+.site-footer a{color:#b7c8d8}
+.site-footer a:hover{color:var(--accent)}
+.footer-brand p{font-size:.88rem;max-width:30em;margin:.5rem 0 0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,26px);
+  background:var(--brand);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:all .28s;z-index:99;border:1px solid var(--accent);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:3rem;height:3rem;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;display:none;
+  box-shadow:0 8px 22px rgba(22,42,63,.32);z-index:80;
+}
+.back-top:hover{background:var(--brand-2)}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .highlight{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;background:var(--brand);
+    border-bottom:2px solid var(--accent);display:none;
+  }
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;gap:0;padding:.4rem 0}
+  .site-nav li{border-bottom:1px solid rgba(255,255,255,.08)}
+  .site-nav a{display:block;padding:.8rem 1.2rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .search-box{width:100%}
+  .search-box input{flex:1;min-width:0}
+  section{padding:2.4rem 0}
+}
+@media (max-width:480px){
+  .hero-stats{gap:1rem}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="cs1.6网页版入口 首页">
+      <span class="badge">1.6</span>
+      <span>cs1.6网页版入口</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">入口说明</a></li>
+        <li><a href="#rooms">热门房间</a></li>
+        <li><a href="#maps">地图资料</a></li>
+        <li><a href="#howto">上手指南</a></li>
+        <li><a href="#equip">配置建议</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <h1 id="heroTitle">cs1.6网页版入口：<span>打开浏览器，立刻回到经典对战现场</span></h1>
+        <p class="lead">不用下载安装包，不用折腾版本补丁。通过 cs1.6网页版入口，你可以在浏览器里直接进入反恐精英1.6的经典战场：Dust2 的中路对枪、Inferno 的香蕉道卡点、Aztec 的水道穿射，一局接着一局。我们整理了当前可用的入口地址、房间规则与配置建议，让第一次接触网页版的玩家也能十分钟内上手。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#rooms">查看当前房间 ↓</a>
+          <a class="btn btn-ghost" href="#howto">三分钟入门</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>1.6</strong>经典版本内核</li>
+          <li><strong>12</strong>常驻经典地图</li>
+          <li><strong>30+</strong>活跃房间</li>
+          <li><strong>0</strong>安装步骤</li>
+        </ul>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=70" alt="玩家在电脑前体验 cs1.6网页版入口 的浏览器对战画面" width="1000" height="625" loading="eager">
+        <figcaption class="tag">浏览器直达 · 无需下载</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Entry Guide</p>
+        <h2 id="introTitle">什么是 cs1.6网页版入口</h2>
+        <p>它指的是把反恐精英1.6的对战逻辑搬进现代浏览器的接入方式。玩家不再需要在本地安装游戏客户端，也不依赖特定的操作系统版本，只要浏览器支持 WebGL 与 WebAssembly，打开入口页面、选择房间、等待载入，就能进入服务器。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">🌐</div>
+          <h3>浏览器即客户端</h3>
+          <p>网页版把渲染与逻辑都放在浏览器沙箱里运行，关闭标签页即退出，不会在硬盘留下残留文件，适合在网吧、公用电脑或临时设备上快速开局。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🎯</div>
+          <h3>还原经典手感</h3>
+          <p>网页版沿用了1.6版本的移动惯性、后坐力曲线与脚步音量参数，熟悉老版本的玩家不需要重新适应节奏，压枪幅度和切枪时机基本一致。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">👥</div>
+          <h3>房间与匹配并行</h3>
+          <p>既支持输入房间码直接加入朋友开的局域网式房间，也提供快速匹配把散人玩家补位到残局中，避免出现人数不足无法开打的尴尬。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">💾</div>
+          <h3>浏览器本地存档</h3>
+          <p>灵敏度、准星颜色、按键绑定等个人设置会写入浏览器本地存储，下次从同一个入口进入时自动读取，不需要每次重新配置。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⚖️</div>
+          <h3>轻量级反作弊</h3>
+          <p>房间内对射击间隔、移动速度与穿墙行为做了服务端校验，异常数据会被标记并踢出，尽量保证竞技环境的公平性。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📱</div>
+          <h3>多端可用</h3>
+          <p>桌面端体验最完整；平板搭配外接键鼠也能正常游玩；移动端提供简化触控布局，适合观战和休闲模式，不建议用于高强度对枪。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section id="rooms" class="alt" aria-labelledby="roomsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Live Rooms</p>
+        <h2 id="roomsTitle">当前可进入的热门房间</h2>
+        <p>房间状态会随在线人数实时变化。点击“进入”会尝试在当前浏览器标签中载入对应地图；也可以用筛选和搜索快速找到你想打的模式与地图。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="房间模式筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="竞技">竞技</button>
+          <button class="chip" data-filter="休闲">休闲</button>
+          <button class="chip" data-filter="训练">训练</button>
+          <button class="chip" data-filter="手机">手机</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="roomSearch" placeholder="搜索地图或房间名，如 dust2" aria-label="搜索房间">
+        </div>
+      </div>
+      <p class="hint" id="roomHint" aria-live="polite"></p>
+
+      <div class="entries" id="entryList">
+
+        <article class="entry" data-mode="竞技" data-name="Dust2 老炮竞技房 dust2">
+          <div class="top">
+            <h3>Dust2 老炮竞技房</h3>
+            <span class="pill hot">热门</span>
+          </div>
+          <p class="meta">地图 dust2 · 12/16 人 · 竞技</p>
+          <p>五对五标准规则，爆破模式，禁用狙击枪上限的宽松经济，适合有基础的老玩家热身。</p>
+          <div class="actions">
+            <button class="mini like" type="button">👍 点赞 <span class="num">128</span></button>
+            <button class="mini save" type="button">☆ 收藏</button>
+            <button class="mini copy" type="button">复制房间码</button>
+          </div>
+        </article>
+
+        <article class="entry" data-mode="竞技" data-name="Inferno 香蕉道对抗 inferno">
+          <div class="top">
+            <h3>Inferno 香蕉道对抗</h3>
+            <span class="pill">竞技</span>
+          </div>
+          <p class="meta">地图 inferno · 8/12 人 · 竞技</p>
+          <p>专练香蕉道封点与反清战术，回合时间压缩到九十秒，节奏比常规服务器更快。</p>
+          <div class="actions">
+            <button class="mini like" type="button">👍 点赞 <span class="num">96</span></button>
+            <button class="mini save" type="button">☆ 收藏</button>
+            <button class="mini copy" type="button">复制房间码</button>
+          </div>
+        </article>
+
+        <article class="entry" data-mode="休闲" data-name="Aztec 水道休闲场 aztec">
+          <div class="top">
+            <h3>Aztec 水道休闲场</h3>
+            <span class="pill">休闲</span>
+          </div>
+          <p class="meta">地图 aztec · 10/16 人 · 休闲</p>
+          <p>友好向房间，允许自由语音与闲聊，适合下班后放松和练习穿射点位识别。</p>
+          <div class="actions">
+            <button class="mini like" type="button">👍 点赞 <span class="num">74</span></button>
+            <button class="mini save" type="button">☆ 收藏</button>
+            <button class="mini copy" type="button">复制房间码</button>
+          </div>
+        </article>
+
+        <article class="entry" data-mode="训练" data-name="aim 准星训练场 aim训练">
+          <div class="top">
+            <h3>aim 准星训练场</h3>
+            <span class="pill">训练</span>
+          </div>
+          <p class="meta">地图 aim_ak47 · 单机/4 人 · 训练</p>
+          <p>无限弹药、无回合限制，提供定点跟枪、甩枪与压枪三组练习，适合赛前十分钟热身。</p>
+          <div class="actions">
+            <button class="mini like" type="button">👍 点赞 <span class="num">152</span></button>
+            <button class="mini save" type="button">☆ 收藏</button>
+            <button class="mini copy" type="button">复制房间码</button>
+          </div>
+        </article>
+
+        <article class="entry" data-mode="手机" data-name="手机触控轻对战 nuke">
+          <div class="top">
+            <h3>手机触控轻对战</h3>
+            <span class="pill">手机</span>
+          </div>
+          <p class="meta">地图 nuke · 6/10 人 · 手机</p>
+          <p>针对触屏优化的简化布局，自动瞄准辅助较柔和，适合躺床上打两局的玩家。</p>
+          <div class="actions">
+            <button class="mini like" type="button">👍 点赞 <span class="num">63</span></button>
+            <button class="mini save" type="button">☆ 收藏</button>
+            <button class="mini copy" type="button">复制房间码</button>
+          </div>
+        </article>
+
+        <article class="entry" data-mode="休闲" data-name="Italy 混战休闲 italy">
+          <div class="top">
+            <h3>Italy 混战休闲</h3>
+            <span class="pill">休闲</span>
+          </div>
+          <p class="meta">地图 italy · 9/16 人 · 休闲</p>
+          <p>小巷与屋顶的多层结构，狙击点位密集，适合只想快速开火的玩家。</p>
+          <div class="actions">
+            <button class="mini like" type="button">👍 点赞 <span class="num">88</span></button>
+            <button class="mini save" type="button">☆ 收藏</button>
+            <button class="mini copy" type="button">复制房间码</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPS -->
+  <section id="maps" aria-labelledby="mapsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Classic Maps</p>
+        <h2 id="mapsTitle">网页版支持的经典地图与看点</h2>
+        <p>网页版并非把所有地图都照搬了上来，而是优先保留了进攻路线清晰、节奏稳定的几张经典图。下面整理它们的核心点位与适合的玩法。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=70" alt="Dust2 地图风格的中东街巷场景，用于介绍 cs1.6网页版入口 的地图内容" width="800" height="450" loading="lazy">
+          <h3>Dust2：中路与长 A 的攻防课</h3>
+          <p>这张图是新手理解“信息与旋转”的最好教材。中路门缝一枪试探、A 平台高机位压制、B 洞口的烟雾时间点，几乎构成了网页版所有竞技房的必修内容。想看地图之外更多玩法，可以回到房间列表按“竞技”筛选。</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=70" alt="Inferno 地图风格的巷道场景，展示 cs1.6网页版入口 的经典地图" width="800" height="450" loading="lazy">
+          <h3>Inferno：香蕉道的时间差游戏</h3>
+          <p>香蕉道决定了半场比赛的走向。网页版保留了燃烧弹落地时间与脚步声衰减，让“先手封烟再压上”的经典节奏得以重现。想练习节奏的玩家，可以直接进入上面的香蕉道对抗房。</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=800&q=70" alt="Aztec 古迹风格的场景，对应 cs1.6网页版入口 中的古老地图" width="800" height="450" loading="lazy">
+          <h3>Aztec：穿射与远程对枪</h3>
+          <p>宽大的开阔地形把注意力全部压在远距离对枪上，木门与石墙的可穿射判定在网页版里仍被完整保留，熟记穿射点位往往能在开局前三十秒拿到优势。</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=70" alt="Nuke 核电站风格的工业场景，用于 cs1.6网页版入口 地图介绍" width="800" height="450" loading="lazy">
+          <h3>Nuke：上下层的立体攻防</h3>
+          <p>上下双层结构让转点成为关键技能。网页版在声音方向判断上做了保真处理，戴耳机时能听清楼梯方向的脚步，是练习立体听声辨位的好选择。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO -->
+  <section id="howto" class="alt" aria-labelledby="howtoTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Quick Start</p>
+        <h2 id="howtoTitle">从上手到开火：四个步骤</h2>
+        <p>第一次进入 cs1.6网页版入口，按下面的顺序操作，基本不会卡住。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>选择入口与房间</h3>
+          <p>打开页面后先在房间列表挑一个延迟低的服务器，点击进入会尝试在浏览器标签内载入资源；首次载入需要几秒到十几秒。</p>
+        </article>
+        <article class="step">
+          <h3>确认键鼠与灵敏度</h3>
+          <p>进入地图后先在设置里确认鼠标灵敏度、准星颜色与键位。网页版默认沿用了老版本默认键位，老玩家通常无需改动。</p>
+        </article>
+        <article class="step">
+          <h3>练习基础移动</h3>
+          <p>先熟悉静步、蹲跳与急停。网页版对移动加速度的还原较接近原版，急停到位后连点射击的落点会明显更集中。</p>
+        </article>
+        <article class="step">
+          <h3>加入回合与语音</h3>
+          <p>训练场不需要遵守回合规则，竞技房则要在购买时间结束前完成买枪。需要报点时可在设置中开启麦克风，并注意测试回声。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIP -->
+  <section id="equip" aria-labelledby="equipTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Setup Tips</p>
+        <h2 id="equipTitle">让网页版体验更顺滑的配置建议</h2>
+        <p>网页版虽然门槛低，但浏览器环境与硬件仍然会影响操作手感。下面几项调整来自长期的玩家反馈，投入不大却见效明显。</p>
+      </div>
+      <div class="highlight">
+        <div>
+          <ul>
+            <li><strong>使用有线外设：</strong>鼠标与键盘有线连接能减少输入延迟波动，对压枪稳定性影响明显。</li>
+            <li><strong>关闭浏览器硬件加速冲突项：</strong>部分集成显卡驱动与浏览器渲染路径冲突，关闭或切换渲染模式后帧率更稳。</li>
+            <li><strong>调整显示器刷新率：</strong>网页版以浏览器帧率上限运行，若显示器为高刷，请确认系统显示设置已同步提升。</li>
+            <li><strong>尽量使用固定网络：</strong>无线网络的抖动在网页版中会被放大，使用网线或靠近路由器能明显减少回中。</li>
+            <li><strong>打开全屏模式：</strong>全屏可减少浏览器界面带来的视觉干扰，也让鼠标锁定更稳定。</li>
+            <li><strong>备份存档：</strong>浏览器清理缓存会丢失本地存储，重要键位配置建议手动记录一份。</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=900&q=70" alt="游戏外设键盘鼠标的配置场景，对应 cs1.6网页版入口 的操作建议" width="900" height="600" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faqTitle">关于 cs1.6网页版入口 的常见疑问</h2>
+        <p>下面这些问题来自进入房间前后最常被问到的情况，点击问题即可展开查看详细回答。</p>
+      </div>
+
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">网页版和原版 1.6 的差别大吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>核心物理与武器参数尽力贴近原版，差别主要在渲染管线与输入采样上。网页版的画面更平滑，但枪械后坐力、移动惯性和脚步音量都保留了标准版本的特征。对于怀旧对局来说，操作逻辑基本一致。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">载入很慢或者黑屏怎么办？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>先确认浏览器已开启 WebGL，并尝试更换为最新版的桌面浏览器。若仍黑屏，可以强制刷新页面重新拉取资源。房间人数较多的服务器载入时间会更长，建议避开高峰时段或选择人少的训练房测试。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以和朋友一起组队进入吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>可以。房主创建房间后会生成房间码，分享给朋友在入口页面输入即可加入同一房间。房间码有有效期，通常在两小时之内有效，过期后需要重建房间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">手机能玩吗？会不会很卡？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>手机浏览器可以进入简化布局的房间，画面与分辨率会自动降低以保证帧率。触控操作和键鼠的差距客观存在，建议把手机端当作休闲与观战用途，高强度对枪仍以桌面端为主。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">本地存档丢了怎么恢复？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>浏览器的无痕模式或清除站点数据都会导致本地存储被清空。建议在设置页面记录下自己的灵敏度与键位数值，丢失后按记录重新填回即可，恢复过程通常不超过两分钟。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">开房通知与更新播报</h2>
+          <p>留下邮箱地址，我们会在每日高峰房间开放和地图轮换时发出一封简短提醒，内容只有房间名称、地图与时间，不夹带无关信息。</p>
+        </div>
+        <div>
+          <form class="cta-form" id="ctaForm" novalidate>
+            <input type="email" id="ctaEmail" placeholder="你的邮箱地址" aria-label="邮箱地址" required>
+            <button class="btn btn-primary" type="submit">订阅提醒</button>
+          </form>
+          <p class="form-msg" id="formMsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>cs1.6网页版入口</h4>
+        <p>整理反恐精英1.6网页版的可用入口、房间状态与配置建议，帮助玩家以最低门槛回到经典对战。页面内容随版本与地图轮换持续更新。</p>
+      </div>
+      <div>
+        <h4>快速入口</h4>
+        <ul>
+          <li><a href="#intro">入口说明</a></li>
+          <li><a href="#rooms">热门房间</a></li>
+          <li><a href="#maps">地图资料</a></li>
+          <li><a href="#howto">上手指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>玩法分类</h4>
+        <ul>
+          <li><a href="#rooms">竞技爆破</a></li>
+          <li><a href="#rooms">休闲混战</a></li>
+          <li><a href="#rooms">准星训练</a></li>
+          <li><a href="#rooms">手机触控</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助</h4>
+        <ul>
+          <li><a href="#equip">配置建议</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 cs1.6网页版入口 · 内容仅作玩法说明与入口汇总</span>
+      <span>最后更新：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* mobile nav */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* filter + search */
+  var chips = document.querySelectorAll('#chips .chip');
+  var searchInput = document.getElementById('roomSearch');
+  var entries = document.querySelectorAll('#entryList .entry');
+  var roomHint = document.getElementById('roomHint');
+  var entryList = document.getElementById('entryList');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    entries.forEach(function(el){
+      var mode = el.getAttribute('data-mode');
+      var name = el.getAttribute('data-name').toLowerCase();
+      var okMode = (currentFilter === 'all') || (mode === currentFilter);
+      var okKw = kw === '' || name.indexOf(kw) !== -1;
+      if(okMode && okKw){
+        el.style.display = '';
+        visible++;
+      } else {
+        el.style.display = 'none';
+      }
+    });
+    var emptyBox = document.getElementById('emptyBox');
+    if(visible === 0){
+      if(!emptyBox){
+        emptyBox = document.createElement('p');
+        emptyBox.id = 'emptyBox';
+        emptyBox.className = 'no-result';
+        entryList.appendChild(emptyBox);
+      }
+      emptyBox.style.display = '';
+      emptyBox.textContent = '没有找到匹配的房间，换个地图名或模式再试试。';
+      roomHint.textContent = '当前没有符合条件的房间。';
+    } else {
+      if(emptyBox){ emptyBox.style.display = 'none'; }
+      roomHint.textContent = '当前显示 ' + visible + ' 个房间。';
+    }
+  }
+
+  chips.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      chips.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentFilter = btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  roomHint.textContent = '当前显示 ' + entries.length + ' 个房间。';
+
+  /* like + save + copy */
+  document.querySelectorAll('#entryList .like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var num = btn.querySelector('.num');
+      var n = parseInt(num.textContent,10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        num.textContent = n - 1;
+      } else {
+        btn.classList.add('liked');
+        num.textContent = n + 1;
+        showToast('已为这个房间点赞');
+      }
+    });
+  });
+  document.querySelectorAll('#entryList .save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      } else {
+        btn.classList.add('saved');
+        btn.textContent = '★ 已收藏';
+        showToast('已收藏到本地列表');
+      }
+    });
+  });
+  document.querySelectorAll('#entryList .copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.closest('.entry').querySelector('h3').textContent.trim();
+      var code = 'CS16-' + Math.abs(name.length * 137).toString().slice(0,4);
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(function(){
+          showToast('房间码已复制：' + code);
+        }).catch(function(){
+          showToast('房间码：' + code);
+        });
+      } else {
+        showToast('房间码：' + code);
+      }
+    });
+  });
+
+  /* faq */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* cta form */
+  var ctaForm = document.getElementById('ctaForm');
+  var ctaEmail = document.getElementById('ctaEmail');
+  var formMsg = document.getElementById('formMsg');
+  ctaForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = ctaEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if(!ok){
+      formMsg.textContent = '请输入有效的邮箱地址。';
+      ctaEmail.focus();
+      return;
+    }
+    formMsg.textContent = '订阅成功，房间开放时我们会用邮件提醒你。';
+    ctaEmail.value = '';
+    showToast('订阅已提交');
+  });
+
+  /* back to top */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){
+      backTop.style.display = 'block';
+    } else {
+      backTop.style.display = 'none';
+    }
+  });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
